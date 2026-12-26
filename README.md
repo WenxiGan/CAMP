@@ -17,8 +17,8 @@ the `target10` workflow, frozen winners, raw reference records, and ArithChain.
 
 ## Method
 
-![CAMP method: candidate preparation, constraint-aware joint search, and finalist reevaluation](assets/CAMP_Workflow_V22.png)
-[Vector PDF](assets/CAMP_Workflow_V22.pdf)
+![CAMP method: candidate preparation, constraint-aware joint search, and finalist reevaluation](assets/CAMP_Workflow.png)
+[Vector PDF](assets/CAMP_Workflow.pdf)
 
 CAMP has three stages:
 
@@ -36,8 +36,8 @@ The `target10` workflow has 10 nodes, 12 edges, and six Qwen2.5 base models from
 0.5B to 14B. Every task visits all nodes; reasoning and computation branches share
 the final writer. The mathematics suite combines GSM8K and ArithChain.
 
-![The 10-node target10 workflow](assets/figS2_workflow_v7.png)
-[Vector PDF](assets/figS2_workflow_v7.pdf)
+![The 10-node target10 workflow](assets/fig_target10_workflow.png)
+[Vector PDF](assets/fig_target10_workflow.pdf)
 
 **The benchmark measures real collaboration.** On 50 development tasks per dataset,
 the BF16 workflow outperforms its largest standalone 14B component. Self-consistency
@@ -61,8 +61,8 @@ accuracy shifts on Math and StrategyQA are negatively correlated (Spearman
 by −14.0 points. A single isolated sensitivity score therefore cannot summarize a
 node across tasks.
 
-![Per-node accuracy shifts on Math and StrategyQA at INT4 and INT8](assets/figS1_heatmap.png)
-[Vector PDF](assets/figS1_heatmap.pdf)
+![Per-node accuracy shifts on Math and StrategyQA at INT4 and INT8](assets/fig_sensitivity_heatmap.png)
+[Vector PDF](assets/fig_sensitivity_heatmap.pdf)
 
 **Sensitivity also depends on the other nodes.** Using 4,841 matched pairs from
 1,900 distinct evaluations that differ at only one node, mixed-background effects
@@ -76,8 +76,8 @@ Block 4 has the largest loss (−8.0 points); at Node 9, Block 2 instead has the
 largest loss (−4.3). The same Block 2 change yields +0.7 at Node 8 and −4.3 at
 Node 9, although both nodes use the same 1.5B model.
 
-![INT4 block sensitivity in isolation and at different workflow nodes](assets/fig_block_sensitivity_v5.png)
-[Vector PDF](assets/fig_block_sensitivity_v5.pdf)
+![INT4 block sensitivity in isolation and at different workflow nodes](assets/fig_block_sensitivity.png)
+[Vector PDF](assets/fig_block_sensitivity.pdf)
 
 **A failed agent need not fail the system.** With Node 6 compressed to INT2, its
 standalone accuracy falls from 46.7% to 0 of 300 correct answers, while the full
@@ -85,15 +85,15 @@ workflow reaches 65.3%, compared with 61.0% using the BF16 fact checker. Node 8
 uses a correct parallel-branch calculation to answer the shown example correctly
 on all three seeds.
 
-![Node 6 fact-checker failure and workflow-level recovery](assets/CAMP_Node6_CaseStudy_v10.png)
-[Vector PDF](assets/CAMP_Node6_CaseStudy_v10.pdf)
+![Node 6 fact-checker failure and workflow-level recovery](assets/CAMP_Node6_CaseStudy.png)
+[Vector PDF](assets/CAMP_Node6_CaseStudy.pdf)
 
 ## Main held-out results
 
-Each dataset contains 100 test tasks. Values are means over execution seeds
-`201–205`; memory is measured during shared deployment. Percentages in the memory
-column are changes from All-BF16. **Bold** and <u>underlined</u> values mark the
-best and second-best results, including ties.
+Each dataset contains 100 test tasks. Values are means over execution seeds;
+memory is measured during live shared deployment. Percentages are changes from
+All-BF16; **bold** and <u>underlined</u> values mark the best and second-best
+results.
 
 | Configuration | VRAM (GiB) ↓ | GSM8K (%) ↑ | arithchain (%) ↑ |
 |---|---:|---:|---:|
@@ -109,32 +109,33 @@ reduces memory to **55.2 GiB** while retaining 60.6% suite accuracy.
 
 ## Reference results
 
-This table preserves the exact archived records used by the offline verifier.
-Development scores use fresh seeds `[101..105]`; held-out scores use `[201..205]`
-and equally weight GSM8K and ArithChain. Memory is shared warmed-static usage.
+Archived records for the offline verifier. Development and held-out scores use
+separate sets of fresh seeds; held-out suite scores equally weight GSM8K and
+ArithChain. Memory is warmed-static usage, so it can differ slightly from the
+live deployment figures above.
 
 | Arm | Menu | Search seeds | Memory (GiB) | Development suite | Held-out `test_v2` suite |
 |---|---|---|---:|---|---|
 | Uniform all-fp | four-tier | n/a | 110.921875 | — | 0.584 ± 0.017 |
 | Uniform all-int8 | four-tier | n/a | 68.408203125 | — | 0.592 ± 0.017 |
 | Uniform all-int4 | four-tier | n/a | 58.146484375 | — | 0.504 ± 0.022 |
-| CAMP 58 GiB (four-tier) | four-tier | [0] (pilot) | 56.994140625 | 0.706 ± 0.027 | 0.634 ± 0.004 |
-| CAMP + Birkhoff 58 GiB (five-tier) | five-tier+birkhoff | [0, 1, 2] | 55.20703125 | 0.704 ± 0.027 | 0.606 ± 0.015 |
+| CAMP 58 GiB (four-tier) | four-tier | 1 (pilot) | 56.994140625 | 0.706 ± 0.027 | 0.634 ± 0.004 |
+| CAMP + Birkhoff 58 GiB (five-tier) | five-tier+birkhoff | 3 | 55.20703125 | 0.704 ± 0.027 | 0.606 ± 0.015 |
 
 Search and reevaluation both matter. At 56 GiB, only 89 of the 1,048,576 assignments
 are feasible; their development scores range from 0.0% to 68.3% with a 28.7% median,
 and only five reach 60%. On fresh seeds, the initial second and third finalists swap
 order, supporting CAMP's reserved top-3 reevaluation.
 
-![Exhaustive search at 56 GiB and finalist reevaluation on fresh seeds](assets/fig_ablations_ab_v5.png)
-[Vector PDF](assets/fig_ablations_ab_v5.pdf)
+![Exhaustive search at 56 GiB and finalist reevaluation on fresh seeds](assets/fig_ablations_ab.png)
+[Vector PDF](assets/fig_ablations_ab.pdf)
 
 The Birkhoff trajectory below shows joint search and finalist selection. Proposal
 44 scores slightly higher on reevaluation, but the predefined near-tie rule selects
 Proposal 43 because it uses 0.87 GiB less memory.
 
-![Birkhoff search trajectory and fresh-seed finalist selection](assets/fig_trajectory_exp169_s2_v3.png)
-[Vector PDF](assets/fig_trajectory_exp169_s2_v3.pdf)
+![Birkhoff search trajectory and fresh-seed finalist selection](assets/fig_trajectory.png)
+[Vector PDF](assets/fig_trajectory.pdf)
 
 Run the zero-GPU audit to recompute all table values from `reference/raw/` and
 cross-check assignments, hashes, seeds, and memory:
@@ -234,8 +235,8 @@ BF16/FP16 activations, and CUDA compute capability 8.0 or newer.
 ## Held-out evaluation
 
 Search and validation only read development data. The following commands evaluate
-frozen configurations with seeds `[201..205]` and deliberately change
-`data/heldout_status.yaml` to `touched`:
+frozen configurations on held-out tasks and mark
+`data/heldout_status.yaml` as `touched`:
 
 ```bash
 python scripts/run_final_eval.py \
@@ -265,9 +266,9 @@ See `arithchain/README.md` for generation rules. CAMP's evaluation copies are in
 
 ## Validation and license
 
-Release checks cover 27 tests, mock search, 90 offline reference audits, and a tiny
-Qwen2 GPU smoke of Birkhoff production, native HyperLinear generation, and vLLM
-generation. Paper-model accuracy results come from the archived original runs.
+Release checks cover the test suite, mock search, offline reference audits, and a
+tiny Qwen2 GPU smoke of Birkhoff production, native HyperLinear generation, and
+vLLM generation. Paper-model accuracy results come from the archived original runs.
 
 CAMP code and documentation are released under
 [Apache License 2.0](LICENSE). ArithChain is released under

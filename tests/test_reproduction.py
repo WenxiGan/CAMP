@@ -138,4 +138,4 @@ def test_arithchain_benchmark_replay() -> None:
     assert "OK   search.jsonl (200 rows)" in proc.stdout
     assert "OK   test_v2.jsonl (100 rows)" in proc.stdout
     assert (benchmark / "LICENSE").is_file()
-    assert (ROOT / "assets/CAMP_Workflow_V22.pdf").is_file()
+    assert (ROOT / "assets/CAMP_Workflow.pdf").is_file()
