@@ -1,0 +1,156 @@
+{
+  "source": "experiments/runs/final_test_v2/final_results.json",
+  "split": "test_v2",
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "datasets": [
+    "gsm8k",
+    "arithchain"
+  ],
+  "n_tasks": null,
+  "mock": false,
+  "system": "target10",
+  "configs": {
+    "all_fp": {
+      "status": "ok",
+      "assignments": {
+        "agent_01": "fp",
+        "agent_02": "fp",
+        "agent_03": "fp",
+        "agent_04": "fp",
+        "agent_05": "fp",
+        "agent_06": "fp",
+        "agent_07": "fp",
+        "agent_08": "fp",
+        "agent_09": "fp",
+        "agent_10": "fp"
+      },
+      "per_dataset": {
+        "gsm8k": [
+          0.77,
+          0.75,
+          0.71,
+          0.79,
+          0.81
+        ],
+        "arithchain": [
+          0.45,
+          0.4,
+          0.42,
+          0.37,
+          0.37
+        ]
+      },
+      "suite_per_seed": [
+        0.61,
+        0.575,
+        0.565,
+        0.5800000000000001,
+        0.5900000000000001
+      ],
+      "suite_mean": 0.584,
+      "suite_std": 0.017102631376487088,
+      "run_ids": [
+        "20261002T174857Z_adcc4d50b2c5ca3d_6bec07",
+        "20261002T183601Z_adcc4d50b2c5ca3d_77eee8"
+      ],
+      "config_hash": "adcc4d50b2c5ca3d"
+    },
+    "all_int8": {
+      "status": "ok",
+      "assignments": {
+        "agent_01": "int8",
+        "agent_02": "int8",
+        "agent_03": "int8",
+        "agent_04": "int8",
+        "agent_05": "int8",
+        "agent_06": "int8",
+        "agent_07": "int8",
+        "agent_08": "int8",
+        "agent_09": "int8",
+        "agent_10": "int8"
+      },
+      "per_dataset": {
+        "gsm8k": [
+          0.74,
+          0.72,
+          0.76,
+          0.83,
+          0.78
+        ],
+        "arithchain": [
+          0.42,
+          0.42,
+          0.43,
+          0.39,
+          0.43
+        ]
+      },
+      "suite_per_seed": [
+        0.58,
+        0.57,
+        0.595,
+        0.61,
+        0.605
+      ],
+      "suite_mean": 0.592,
+      "suite_std": 0.016807736313971627,
+      "run_ids": [
+        "20261002T190242Z_1f82c0071323d57c_39b861",
+        "20261002T193447Z_1f82c0071323d57c_a4fd5f"
+      ],
+      "config_hash": "1f82c0071323d57c"
+    },
+    "all_int4": {
+      "status": "ok",
+      "assignments": {
+        "agent_01": "int4",
+        "agent_02": "int4",
+        "agent_03": "int4",
+        "agent_04": "int4",
+        "agent_05": "int4",
+        "agent_06": "int4",
+        "agent_07": "int4",
+        "agent_08": "int4",
+        "agent_09": "int4",
+        "agent_10": "int4"
+      },
+      "per_dataset": {
+        "gsm8k": [
+          0.67,
+          0.72,
+          0.72,
+          0.69,
+          0.61
+        ],
+        "arithchain": [
+          0.3,
+          0.33,
+          0.32,
+          0.34,
+          0.34
+        ]
+      },
+      "suite_per_seed": [
+        0.485,
+        0.525,
+        0.52,
+        0.515,
+        0.475
+      ],
+      "suite_mean": 0.504,
+      "suite_std": 0.02247220505424425,
+      "run_ids": [
+        "20261002T195543Z_587b849d6cc642ce_4ab1f2",
+        "20261002T201904Z_587b849d6cc642ce_4c307f"
+      ],
+      "config_hash": "587b849d6cc642ce"
+    }
+  },
+  "heldout_touch": "touched:2026-10-02:final_test_v2"
+}

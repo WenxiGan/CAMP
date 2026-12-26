@@ -1,0 +1,67 @@
+{
+  "source": "experiments/runs/exp164_test_v2_third_touch/final_results.json",
+  "split": "test_v2",
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "datasets": [
+    "gsm8k",
+    "arithchain"
+  ],
+  "n_tasks": null,
+  "mock": false,
+  "system": "target10",
+  "configs": {
+    "exp164_champion": {
+      "status": "ok",
+      "assignments": {
+        "agent_01": "int3",
+        "agent_02": "int3",
+        "agent_03": "int3",
+        "agent_04": "int3",
+        "agent_05": "int4",
+        "agent_06": "int4",
+        "agent_07": "int4",
+        "agent_08": "fp",
+        "agent_09": "fp",
+        "agent_10": "int8"
+      },
+      "per_dataset": {
+        "gsm8k": [
+          0.75,
+          0.79,
+          0.77,
+          0.76,
+          0.79
+        ],
+        "arithchain": [
+          0.51,
+          0.48,
+          0.5,
+          0.5,
+          0.49
+        ]
+      },
+      "suite_per_seed": [
+        0.63,
+        0.635,
+        0.635,
+        0.63,
+        0.64
+      ],
+      "suite_mean": 0.634,
+      "suite_std": 0.004183300132670382,
+      "run_ids": [
+        "20261211T050921Z_82cd7e5652710f70_b32bf5",
+        "20261211T054128Z_82cd7e5652710f70_eaa51a"
+      ],
+      "config_hash": "82cd7e5652710f70"
+    }
+  },
+  "heldout_touch": "touched:2026-12-11:exp164_test_v2_third_touch",
+  "prior_heldout_status": "touched:2026-10-02:final_test_v2"
+}

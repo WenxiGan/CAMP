@@ -1,0 +1,68 @@
+{
+  "source": "experiments/runs/exp169_test_v2_fourth_touch/final_results.json",
+  "split": "test_v2",
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "datasets": [
+    "gsm8k",
+    "arithchain"
+  ],
+  "n_tasks": null,
+  "mock": false,
+  "system": "target10",
+  "configs": {
+    "exp169_champion": {
+      "status": "ok",
+      "assignments": {
+        "agent_01": "int3",
+        "agent_02": "int3",
+        "agent_03": "int3",
+        "agent_04": "int3",
+        "agent_05": "int4",
+        "agent_06": "int4",
+        "agent_07": "int4",
+        "agent_08": "birkhoff",
+        "agent_09": "birkhoff",
+        "agent_10": "int8"
+      },
+      "per_dataset": {
+        "gsm8k": [
+          0.76,
+          0.73,
+          0.75,
+          0.79,
+          0.74
+        ],
+        "arithchain": [
+          0.44,
+          0.48,
+          0.51,
+          0.42,
+          0.44
+        ]
+      },
+      "suite_per_seed": [
+        0.6,
+        0.605,
+        0.63,
+        0.605,
+        0.59
+      ],
+      "suite_mean": 0.606,
+      "suite_std": 0.014747881203752639,
+      "run_ids": [
+        "20261214T033250Z_93c110e4c9672722_7dcfe3",
+        "20261214T040632Z_93c110e4c9672722_77fc72"
+      ],
+      "config_hash": "93c110e4c9672722"
+    }
+  },
+  "heldout_touch": "touched:2026-12-14:exp169_test_v2_fourth_touch",
+  "prior_heldout_status": "touched:2026-10-02:final_test_v2",
+  "registry_path": "configs/precision/registry_exp169_vllm_birkhoff.yaml"
+}

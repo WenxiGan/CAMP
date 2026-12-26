@@ -1,0 +1,297 @@
+systems:
+  target10:
+    edges:
+    - - agent_01
+      - agent_02
+    - - agent_01
+      - agent_03
+    - - agent_01
+      - agent_04
+    - - agent_02
+      - agent_05
+    - - agent_03
+      - agent_05
+    - - agent_03
+      - agent_06
+    - - agent_04
+      - agent_07
+    - - agent_05
+      - agent_08
+    - - agent_06
+      - agent_08
+    - - agent_07
+      - agent_09
+    - - agent_08
+      - agent_10
+    - - agent_09
+      - agent_10
+    agent_01:
+      base_model: Qwen2.5-14B-Instruct
+      params_b: 14.0
+      tiers:
+      - fp
+      - int8
+      - int4
+      - int3
+      mock_quality:
+        fp: 0.95
+        int8: 0.93
+        int4: 0.6
+      role_prompt: You are the director of a problem-solving team. Break the task
+        into concrete sub-questions for your analysts; do not answer it yourself.
+      tier_source:
+        fp:
+          path: ${MODELS}/Qwen2.5-14B-Instruct
+          kernel: bf16
+        int8:
+          path: ${MODELS}/Qwen2.5-14B-Instruct-GPTQ-Int8
+          kernel: gptq
+        int4:
+          path: ${MODELS}/Qwen2.5-14B-Instruct-AWQ
+          kernel: awq
+        int3:
+          path: ${QUANT}/Qwen2.5-14B-Instruct-GPTQ-W3A16-noact
+          kernel: humming
+    agent_02:
+      base_model: Qwen2.5-7B-Instruct
+      params_b: 7.0
+      tiers:
+      - fp
+      - int8
+      - int4
+      - int3
+      mock_quality:
+        fp: 0.93
+        int8: 0.92
+        int4: 0.9
+      role_prompt: You are a reasoning analyst. Solve the logical/mathematical core
+        of the task step by step, briefly.
+      tier_source:
+        fp:
+          path: ${MODELS}/Qwen2.5-7B-Instruct
+          kernel: bf16
+        int8:
+          path: ${QUANT}/Qwen2.5-7B-Instruct-GPTQ-Int8
+          kernel: gptq
+        int4:
+          path: ${MODELS}/Qwen2.5-7B-Instruct-AWQ
+          kernel: awq
+        int3:
+          path: ${QUANT}/Qwen2.5-7B-Instruct-GPTQ-W3A16-noact
+          kernel: humming
+    agent_03:
+      base_model: Qwen2.5-7B-Instruct
+      params_b: 7.0
+      tiers:
+      - fp
+      - int8
+      - int4
+      - int3
+      mock_quality:
+        fp: 0.93
+        int8: 0.92
+        int4: 0.89
+      role_prompt: You are a fact-retrieval analyst. Identify the facts and entities
+        the task hinges on; state them concisely.
+      tier_source:
+        fp:
+          path: ${MODELS}/Qwen2.5-7B-Instruct
+          kernel: bf16
+        int8:
+          path: ${QUANT}/Qwen2.5-7B-Instruct-GPTQ-Int8
+          kernel: gptq
+        int4:
+          path: ${MODELS}/Qwen2.5-7B-Instruct-AWQ
+          kernel: awq
+        int3:
+          path: ${QUANT}/Qwen2.5-7B-Instruct-GPTQ-W3A16-noact
+          kernel: humming
+    agent_04:
+      base_model: Qwen2.5-Coder-7B-Instruct
+      params_b: 7.0
+      tiers:
+      - fp
+      - int8
+      - int4
+      - int3
+      mock_quality:
+        fp: 0.94
+        int8: 0.92
+        int4: 0.65
+      role_prompt: You are a computation specialist. Do the arithmetic/algorithmic
+        work of the task exactly; show each calculation.
+      tier_source:
+        fp:
+          path: ${MODELS}/Qwen2.5-Coder-7B-Instruct
+          kernel: bf16
+        int8:
+          path: ${MODELS}/Qwen2.5-Coder-7B-Instruct-GPTQ-Int8
+          kernel: gptq
+        int4:
+          path: ${MODELS}/Qwen2.5-Coder-7B-Instruct-GPTQ-Int4
+          kernel: gptq
+        int3:
+          path: ${QUANT}/Qwen2.5-Coder-7B-Instruct-GPTQ-W3A16-noact
+          kernel: humming
+    agent_05:
+      base_model: Qwen2.5-3B-Instruct
+      params_b: 3.0
+      tiers:
+      - fp
+      - int8
+      - int4
+      - int3
+      mock_quality:
+        fp: 0.9
+        int8: 0.89
+        int4: 0.87
+      role_prompt: You are a synthesizer. Merge the reasoning and fact analyses you
+        receive into one coherent partial solution.
+      tier_source:
+        fp:
+          path: ${MODELS}/Qwen2.5-3B-Instruct
+          kernel: bf16
+        int8:
+          path: ${QUANT}/Qwen2.5-3B-Instruct-GPTQ-Int8
+          kernel: gptq
+        int4:
+          path: ${QUANT}/Qwen2.5-3B-Instruct-GPTQ-Int4
+          kernel: gptq
+        int3:
+          path: ${QUANT}/Qwen2.5-3B-Instruct-GPTQ-W3A16-noact
+          kernel: humming
+    agent_06:
+      base_model: Qwen2.5-3B-Instruct
+      params_b: 3.0
+      tiers:
+      - fp
+      - int8
+      - int4
+      - int3
+      mock_quality:
+        fp: 0.9
+        int8: 0.89
+        int4: 0.86
+      role_prompt: You are a verifier. Check the fact analysis you receive for errors;
+        output a corrected version.
+      tier_source:
+        fp:
+          path: ${MODELS}/Qwen2.5-3B-Instruct
+          kernel: bf16
+        int8:
+          path: ${QUANT}/Qwen2.5-3B-Instruct-GPTQ-Int8
+          kernel: gptq
+        int4:
+          path: ${QUANT}/Qwen2.5-3B-Instruct-GPTQ-Int4
+          kernel: gptq
+        int3:
+          path: ${QUANT}/Qwen2.5-3B-Instruct-GPTQ-W3A16-noact
+          kernel: humming
+    agent_07:
+      base_model: Qwen2.5-3B-Instruct
+      params_b: 3.0
+      tiers:
+      - fp
+      - int8
+      - int4
+      - int3
+      mock_quality:
+        fp: 0.9
+        int8: 0.88
+        int4: 0.85
+      role_prompt: You are a computation reviewer. Re-check every calculation you
+        receive; output the corrected result.
+      tier_source:
+        fp:
+          path: ${MODELS}/Qwen2.5-3B-Instruct
+          kernel: bf16
+        int8:
+          path: ${QUANT}/Qwen2.5-3B-Instruct-GPTQ-Int8
+          kernel: gptq
+        int4:
+          path: ${QUANT}/Qwen2.5-3B-Instruct-GPTQ-Int4
+          kernel: gptq
+        int3:
+          path: ${QUANT}/Qwen2.5-3B-Instruct-GPTQ-W3A16-noact
+          kernel: humming
+    agent_08:
+      base_model: Qwen2.5-1.5B-Instruct
+      params_b: 1.5
+      tiers:
+      - fp
+      - int8
+      - int4
+      - int3
+      mock_quality:
+        fp: 0.86
+        int8: 0.85
+        int4: 0.83
+      role_prompt: You are an integrator. Combine the partial solutions you receive
+        into a single consistent answer draft.
+      tier_source:
+        fp:
+          path: ${MODELS}/Qwen2.5-1.5B-Instruct
+          kernel: bf16
+        int8:
+          path: ${QUANT}/Qwen2.5-1.5B-Instruct-GPTQ-Int8
+          kernel: gptq
+        int4:
+          path: ${QUANT}/Qwen2.5-1.5B-Instruct-GPTQ-Int4
+          kernel: gptq
+        int3:
+          path: ${QUANT}/Qwen2.5-1.5B-Instruct-GPTQ-W3A16-noact
+          kernel: humming
+    agent_09:
+      base_model: Qwen2.5-1.5B-Instruct
+      params_b: 1.5
+      tiers:
+      - fp
+      - int8
+      - int4
+      - int3
+      mock_quality:
+        fp: 0.86
+        int8: 0.85
+        int4: 0.82
+      role_prompt: You are an integrator. Combine the reviewed computations you receive
+        into a single consistent answer draft.
+      tier_source:
+        fp:
+          path: ${MODELS}/Qwen2.5-1.5B-Instruct
+          kernel: bf16
+        int8:
+          path: ${QUANT}/Qwen2.5-1.5B-Instruct-GPTQ-Int8
+          kernel: gptq
+        int4:
+          path: ${QUANT}/Qwen2.5-1.5B-Instruct-GPTQ-Int4
+          kernel: gptq
+        int3:
+          path: ${QUANT}/Qwen2.5-1.5B-Instruct-GPTQ-W3A16-noact
+          kernel: humming
+    agent_10:
+      base_model: Qwen2.5-0.5B-Instruct
+      params_b: 0.5
+      tiers:
+      - fp
+      - int8
+      - int4
+      - int3
+      mock_quality:
+        fp: 0.8
+        int8: 0.79
+        int4: 0.77
+      role_prompt: 'You are the final answer writer. From the drafts you receive,
+        output ONLY the final answer, last line formatted as ''ANSWER: <answer>''.'
+      tier_source:
+        fp:
+          path: ${MODELS}/Qwen2.5-0.5B-Instruct
+          kernel: bf16
+        int8:
+          path: ${QUANT}/Qwen2.5-0.5B-Instruct-GPTQ-Int8
+          kernel: gptq
+        int4:
+          path: ${QUANT}/Qwen2.5-0.5B-Instruct-GPTQ-Int4
+          kernel: gptq
+        int3:
+          path: ${QUANT}/Qwen2.5-0.5B-Instruct-GPTQ-W3A16-noact
+          kernel: humming

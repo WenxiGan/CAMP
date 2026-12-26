@@ -1,0 +1,34 @@
+{
+  "bundle_name": "camp",
+  "bundle_version": "1.0.0",
+  "source_repository": "MASQ",
+  "source_commit": "f46d9696d9ee2988b5c5a30f961f8f382e07b1ea",
+  "packaging_date": "2026-12-26",
+  "project_license": "Apache-2.0",
+  "license_file": "LICENSE",
+  "birkhoff_upstream": {
+    "repository": "https://github.com/Juntongkuki/Birkhoff-Model-Compression",
+    "commit": "f397b386e11f448dfbb5fd16c152856c1f35a61f",
+    "license_file": "licenses/Birkhoff-Model-Compression.LICENSE.upstream",
+    "spdx": "Apache-2.0"
+  },
+  "paper_gpu_results_rerun_performed_in_bundle": false,
+  "birkhoff_tiny_gpu_smoke_performed": true,
+  "quantization_rerun_performed_for_pinning": false,
+  "heldout_evaluated_or_touched_by_bundle": false,
+  "packaging_changes": [
+    "Focused the release on the four-tier CAMP 58 GiB arm and the five-tier CAMP + Birkhoff 58 GiB arm.",
+    "Retained Rank-MLP search, measured shared-VRAM gating, deduplication, checkpoint resume, caching, and fresh-seed top-3 validation.",
+    "Retained Birkhoff production, native HF inference, packed-to-vLLM conversion, the Qwen2 vLLM plugin, and Triton kernels.",
+    "Removed unrelated search baselines, additional budget arms, and diagnostic experiments from this focused release.",
+    "Kept development and held-out data, frozen finalists, and cleaned near-raw records for the released reference rows.",
+    "Selected Apache-2.0 for the original CAMP code and retained third-party license notices.",
+    "Added method, workflow, diagnostic, case-study, ablation, and search-trajectory figures as vector PDFs with PNG previews under assets/.",
+    "Added the standalone ArithChain v1.1 benchmark under arithchain/ with its CC BY 4.0 license."
+  ],
+  "reference_verification": {
+    "script": "scripts/verify_reference_results.py",
+    "reference_file": "reference_results.json",
+    "raw_directory": "reference/raw"
+  }
+}

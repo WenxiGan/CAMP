@@ -1,0 +1,16 @@
+system: target10
+kernel: rank_mlp
+screen: null
+gate_on: true
+budget_gb: 58.0
+physical_vram_table: configs/precision/physical_vram.yaml
+budget_evals: 20
+search_seeds: [0]
+eval_seeds: [1, 2, 3]
+validation_seeds: [101, 102, 103, 104, 105]
+n_tasks: 4
+datasets: [synthetic]
+heldout_split:
+  name: test_v2
+  status: untouched
+dedup: true

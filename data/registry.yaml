@@ -1,0 +1,35 @@
+datasets:
+  arithchain:
+    source: programmatic generator, disjoint seed ranges
+    version: v1.1-2026-08-15
+    nature: long-chain
+    size:
+      search: 200
+      test: 100
+      test_v2: 100
+    checksums:
+      search: sha256:25db321d19e4a14a55ab4d330ec17edd933b0a80e6e9710dc73c8f7ff2607365
+      test: sha256:ac203d0480ab08fdac21a076a190ad3179e54e04b6e864e341f1bd2109685938
+      test_v2: sha256:cabbffd21b6b3a74808f219b4a851b9610a8916893ddb6dda30f03599acf5be8
+  gsm8k:
+    source: openai/gsm8k main (train->search, test->test)
+    version: v1-2026-08-14
+    nature: reasoning
+    size:
+      search: 200
+      test: 100
+      test_v2: 100
+    checksums:
+      search: sha256:881fabe72afa9e2592e711e69f406bc5704958923e0c551415cfde14cb080a5d
+      test: sha256:4c9a66a80af495aebbc346303a3f41e3f58a02be9fe67f973e09b12ef9726696
+      test_v2: sha256:996ce306aa5929e620c799ba30e36d5d073f8cf7f583595190bc709293b96eec
+  synthetic:
+    source: synthetic generator (mock-model development)
+    version: synthetic-v0
+    nature: synthetic fixture
+    size:
+      search: 100
+      test: 100
+    checksums:
+      search: sha256:0393c4de49b5e60d02ebcc47addb320ecf53da6c06c79b6736fd01bbce54feda
+      test: sha256:7b1c20cf0348dc01f3eb3bf4b60d1b9b3d689c6651a75247d78dccfbf6854ecf

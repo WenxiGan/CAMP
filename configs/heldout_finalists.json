@@ -1,0 +1,52 @@
+{
+  "configs": {
+    "all_fp": {
+      "agent_01": "fp",
+      "agent_02": "fp",
+      "agent_03": "fp",
+      "agent_04": "fp",
+      "agent_05": "fp",
+      "agent_06": "fp",
+      "agent_07": "fp",
+      "agent_08": "fp",
+      "agent_09": "fp",
+      "agent_10": "fp"
+    },
+    "all_int8": {
+      "agent_01": "int8",
+      "agent_02": "int8",
+      "agent_03": "int8",
+      "agent_04": "int8",
+      "agent_05": "int8",
+      "agent_06": "int8",
+      "agent_07": "int8",
+      "agent_08": "int8",
+      "agent_09": "int8",
+      "agent_10": "int8"
+    },
+    "all_int4": {
+      "agent_01": "int4",
+      "agent_02": "int4",
+      "agent_03": "int4",
+      "agent_04": "int4",
+      "agent_05": "int4",
+      "agent_06": "int4",
+      "agent_07": "int4",
+      "agent_08": "int4",
+      "agent_09": "int4",
+      "agent_10": "int4"
+    },
+    "camp_rank_mlp": {
+      "agent_01": "int3",
+      "agent_02": "int3",
+      "agent_03": "int3",
+      "agent_04": "int3",
+      "agent_05": "int4",
+      "agent_06": "int4",
+      "agent_07": "int4",
+      "agent_08": "fp",
+      "agent_09": "fp",
+      "agent_10": "int8"
+    }
+  }
+}

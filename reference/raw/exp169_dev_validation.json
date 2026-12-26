@@ -1,0 +1,176 @@
+{
+  "champion": {
+    "name": "20261212T033658Z_target10_rank_mlp_arm_689246_s2_t273",
+    "config_hash": "93c110e4c9672722",
+    "assignments": {
+      "agent_01": "int3",
+      "agent_02": "int3",
+      "agent_03": "int3",
+      "agent_04": "int3",
+      "agent_05": "int4",
+      "agent_06": "int4",
+      "agent_07": "int4",
+      "agent_08": "birkhoff",
+      "agent_09": "birkhoff",
+      "agent_10": "int8"
+    }
+  },
+  "champion_score": 0.704,
+  "rank_flips": 1,
+  "new_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "finalists": [
+    {
+      "name": "20261212T033658Z_target10_rank_mlp_arm_689246_s2_t273",
+      "config_hash": "93c110e4c9672722",
+      "assignments": {
+        "agent_01": "int3",
+        "agent_02": "int3",
+        "agent_03": "int3",
+        "agent_04": "int3",
+        "agent_05": "int4",
+        "agent_06": "int4",
+        "agent_07": "int4",
+        "agent_08": "birkhoff",
+        "agent_09": "birkhoff",
+        "agent_10": "int8"
+      },
+      "search_score": 0.72,
+      "reeval_scores": [
+        0.6699999999999999,
+        0.74,
+        0.7,
+        0.72,
+        0.69
+      ],
+      "reeval_mean": 0.704,
+      "reeval_std": 0.027018512172212617
+    },
+    {
+      "name": "20261212T033658Z_target10_rank_mlp_arm_689246_s2_t282",
+      "config_hash": "9975217605d93748",
+      "assignments": {
+        "agent_01": "int3",
+        "agent_02": "int3",
+        "agent_03": "int3",
+        "agent_04": "int3",
+        "agent_05": "int4",
+        "agent_06": "int4",
+        "agent_07": "int4",
+        "agent_08": "birkhoff",
+        "agent_09": "birkhoff",
+        "agent_10": "birkhoff"
+      },
+      "search_score": 0.7133333333333333,
+      "reeval_scores": [
+        0.69,
+        0.65,
+        0.77,
+        0.7,
+        0.7
+      ],
+      "reeval_mean": 0.702,
+      "reeval_std": 0.04324349662087931
+    },
+    {
+      "name": "20261212T033658Z_target10_rank_mlp_arm_689246_s2_t270",
+      "config_hash": "82cd7e5652710f70",
+      "assignments": {
+        "agent_01": "int3",
+        "agent_02": "int3",
+        "agent_03": "int3",
+        "agent_04": "int3",
+        "agent_05": "int4",
+        "agent_06": "int4",
+        "agent_07": "int4",
+        "agent_08": "fp",
+        "agent_09": "fp",
+        "agent_10": "int8"
+      },
+      "search_score": 0.7166666666666667,
+      "reeval_scores": [
+        0.67,
+        0.7,
+        0.6699999999999999,
+        0.66,
+        0.75
+      ],
+      "reeval_mean": 0.69,
+      "reeval_std": 0.036742346141747664
+    }
+  ],
+  "meta": {
+    "eval_seeds_used": [
+      1,
+      2,
+      3
+    ],
+    "new_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "seeds_disjoint": true,
+    "top_k": 3,
+    "finalist_audit": [
+      {
+        "config_hash": "93c110e4c9672722",
+        "name": "20261212T033658Z_target10_rank_mlp_arm_689246_s2_t273",
+        "search_rank": 0,
+        "reeval_rank": 0,
+        "vram_gb": 55.20703125,
+        "tier_order_sum": 27
+      },
+      {
+        "config_hash": "9975217605d93748",
+        "name": "20261212T033658Z_target10_rank_mlp_arm_689246_s2_t282",
+        "search_rank": 2,
+        "reeval_rank": 1,
+        "vram_gb": 55.2109375,
+        "tier_order_sum": 30
+      },
+      {
+        "config_hash": "82cd7e5652710f70",
+        "name": "20261212T033658Z_target10_rank_mlp_arm_689246_s2_t270",
+        "search_rank": 1,
+        "reeval_rank": 2,
+        "vram_gb": 56.994140625,
+        "tier_order_sum": 19
+      }
+    ],
+    "budget_ledger": {
+      "budget_evals": 150,
+      "probe": 0,
+      "screen_rejections": 0,
+      "search": 141,
+      "validate": 6,
+      "total": 147
+    }
+  },
+  "source": "experiments/runs/20261212T033658Z_target10_rank_mlp_arm_689246/validation/search_seed_2.json",
+  "search_seed": 2,
+  "arm_provenance": {
+    "kernel": "rank_mlp",
+    "budget_evals": 150,
+    "budget_gb": 58.0,
+    "rho": null,
+    "search_seeds": [
+      0,
+      1,
+      2
+    ],
+    "eval_seeds": [
+      1,
+      2,
+      3
+    ],
+    "space_full": 9765625
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "champion": {
+    "name": "20261202T093427Z_target10_rank_mlp_arm_30e95a_s0_t56",
+    "config_hash": "82cd7e5652710f70",
+    "assignments": {
+      "agent_01": "int3",
+      "agent_02": "int3",
+      "agent_03": "int3",
+      "agent_04": "int3",
+      "agent_05": "int4",
+      "agent_06": "int4",
+      "agent_07": "int4",
+      "agent_08": "fp",
+      "agent_09": "fp",
+      "agent_10": "int8"
+    }
+  },
+  "champion_score": 0.706,
+  "rank_flips": 1,
+  "new_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "finalists": [
+    {
+      "name": "20261202T093427Z_target10_rank_mlp_arm_30e95a_s0_t56",
+      "config_hash": "82cd7e5652710f70",
+      "assignments": {
+        "agent_01": "int3",
+        "agent_02": "int3",
+        "agent_03": "int3",
+        "agent_04": "int3",
+        "agent_05": "int4",
+        "agent_06": "int4",
+        "agent_07": "int4",
+        "agent_08": "fp",
+        "agent_09": "fp",
+        "agent_10": "int8"
+      },
+      "search_score": 0.7,
+      "reeval_scores": [
+        0.71,
+        0.66,
+        0.72,
+        0.71,
+        0.73
+      ],
+      "reeval_mean": 0.706,
+      "reeval_std": 0.02701851217221257
+    },
+    {
+      "name": "20261202T093427Z_target10_rank_mlp_arm_30e95a_s0_t38",
+      "config_hash": "9eb0af3f3c13bc9d",
+      "assignments": {
+        "agent_01": "int3",
+        "agent_02": "int3",
+        "agent_03": "int3",
+        "agent_04": "int4",
+        "agent_05": "int8",
+        "agent_06": "int8",
+        "agent_07": "int8",
+        "agent_08": "int8",
+        "agent_09": "int8",
+        "agent_10": "int8"
+      },
+      "search_score": 0.7166666666666667,
+      "reeval_scores": [
+        0.7,
+        0.74,
+        0.66,
+        0.7,
+        0.6799999999999999
+      ],
+      "reeval_mean": 0.696,
+      "reeval_std": 0.029664793948382645
+    },
+    {
+      "name": "20261202T093427Z_target10_rank_mlp_arm_30e95a_s0_t61",
+      "config_hash": "159da45eeb21dc0e",
+      "assignments": {
+        "agent_01": "int3",
+        "agent_02": "int3",
+        "agent_03": "int3",
+        "agent_04": "int8",
+        "agent_05": "int4",
+        "agent_06": "int4",
+        "agent_07": "int4",
+        "agent_08": "int8",
+        "agent_09": "int8",
+        "agent_10": "int8"
+      },
+      "search_score": 0.6966666666666667,
+      "reeval_scores": [
+        0.71,
+        0.59,
+        0.65,
+        0.63,
+        0.69
+      ],
+      "reeval_mean": 0.654,
+      "reeval_std": 0.04774934554525328
+    }
+  ],
+  "meta": {
+    "eval_seeds_used": [
+      1,
+      2,
+      3
+    ],
+    "new_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "seeds_disjoint": true,
+    "top_k": 3,
+    "finalist_audit": [
+      {
+        "config_hash": "82cd7e5652710f70",
+        "name": "20261202T093427Z_target10_rank_mlp_arm_30e95a_s0_t56",
+        "search_rank": 1,
+        "reeval_rank": 0,
+        "vram_gb": 56.994140625,
+        "tier_order_sum": 19
+      },
+      {
+        "config_hash": "9eb0af3f3c13bc9d",
+        "name": "20261202T093427Z_target10_rank_mlp_arm_30e95a_s0_t38",
+        "search_rank": 0,
+        "reeval_rank": 1,
+        "vram_gb": 57.201171875,
+        "tier_order_sum": 17
+      },
+      {
+        "config_hash": "159da45eeb21dc0e",
+        "name": "20261202T093427Z_target10_rank_mlp_arm_30e95a_s0_t61",
+        "search_rank": 2,
+        "reeval_rank": 2,
+        "vram_gb": 57.982421875,
+        "tier_order_sum": 19
+      }
+    ],
+    "budget_ledger": {
+      "budget_evals": 50,
+      "probe": 0,
+      "screen_rejections": 0,
+      "search": 47,
+      "validate": 3,
+      "total": 50
+    }
+  },
+  "source": "experiments/runs/20261202T093427Z_target10_rank_mlp_arm_30e95a/validation/search_seed_0.json",
+  "search_seed": 0,
+  "arm_provenance": {
+    "kernel": "rank_mlp",
+    "budget_evals": 50,
+    "budget_gb": 58.0,
+    "rho": null,
+    "search_seeds": [
+      0
+    ],
+    "eval_seeds": [
+      1,
+      2,
+      3
+    ],
+    "space_full": 1048576
+  }
+}

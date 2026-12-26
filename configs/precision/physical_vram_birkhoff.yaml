@@ -1,0 +1,33 @@
+version: 1
+metric: warmed_static_physical_vram_gib
+physical_vram_gb:
+  ${MODELS}/Qwen2.5-0.5B-Instruct: 6.6171875
+  ${MODELS}/Qwen2.5-1.5B-Instruct: 8.736328125
+  ${MODELS}/Qwen2.5-14B-Instruct: 40.2734375
+  ${MODELS}/Qwen2.5-14B-Instruct-AWQ: 16.6484375
+  ${MODELS}/Qwen2.5-14B-Instruct-GPTQ-Int8: 21.353515625
+  ${MODELS}/Qwen2.5-3B-Instruct: 11.486328125
+  ${MODELS}/Qwen2.5-7B-Instruct: 22.4453125
+  ${MODELS}/Qwen2.5-7B-Instruct-AWQ: 11.12109375
+  ${MODELS}/Qwen2.5-Coder-7B-Instruct: 21.36328125
+  ${MODELS}/Qwen2.5-Coder-7B-Instruct-GPTQ-Int4: 11.12109375
+  ${MODELS}/Qwen2.5-Coder-7B-Instruct-GPTQ-Int8: 12.890625
+  ${QUANT}/Qwen2.5-0.5B-Instruct-GPTQ-Int4: 5.716796875
+  ${QUANT}/Qwen2.5-0.5B-Instruct-GPTQ-Int8: 5.74609375
+  ${QUANT}/Qwen2.5-0.5B-Instruct-GPTQ-W3A16-noact: 5.701171875
+  ${QUANT}/Qwen2.5-1.5B-Instruct-GPTQ-Int4: 5.8671875
+  ${QUANT}/Qwen2.5-1.5B-Instruct-GPTQ-Int8: 6.8671875
+  ${QUANT}/Qwen2.5-1.5B-Instruct-GPTQ-W3A16-noact: 5.869140625
+  ${QUANT}/Qwen2.5-14B-Instruct-GPTQ-W3A16-noact: 14.7734375
+  ${QUANT}/Qwen2.5-3B-Instruct-GPTQ-Int4: 7.671875
+  ${QUANT}/Qwen2.5-3B-Instruct-GPTQ-Int8: 8.66015625
+  ${QUANT}/Qwen2.5-3B-Instruct-GPTQ-W3A16-noact: 6.7265625
+  ${QUANT}/Qwen2.5-7B-Instruct-GPTQ-Int8: 12.890625
+  ${QUANT}/Qwen2.5-7B-Instruct-GPTQ-W3A16-noact: 10.033203125
+  ${QUANT}/Qwen2.5-Coder-7B-Instruct-GPTQ-W3A16-noact: 10.033203125
+  ${BIRKHOFF}/Qwen2.5-14B-Instruct-Birkhoff-vLLM-bf16: 25.470703125
+  ${BIRKHOFF}/Qwen2.5-7B-Instruct-Birkhoff-vLLM-bf16: 13.1953125
+  ${BIRKHOFF}/Qwen2.5-Coder-7B-Instruct-Birkhoff-vLLM-bf16: 13.197265625
+  ${BIRKHOFF}/Qwen2.5-3B-Instruct-Birkhoff-vLLM-bf16: 8.7265625
+  ${BIRKHOFF}/Qwen2.5-1.5B-Instruct-Birkhoff-vLLM-bf16: 6.94921875
+  ${BIRKHOFF}/Qwen2.5-0.5B-Instruct-Birkhoff-vLLM-bf16: 5.75

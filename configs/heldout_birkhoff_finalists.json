@@ -1,0 +1,28 @@
+{
+  "configs": {
+    "camp_birkhoff": {
+      "agent_01": "int3",
+      "agent_02": "int3",
+      "agent_03": "int3",
+      "agent_04": "int3",
+      "agent_05": "int4",
+      "agent_06": "int4",
+      "agent_07": "int4",
+      "agent_08": "birkhoff",
+      "agent_09": "birkhoff",
+      "agent_10": "int8"
+    },
+    "camp_rank_mlp": {
+      "agent_01": "int3",
+      "agent_02": "int3",
+      "agent_03": "int3",
+      "agent_04": "int3",
+      "agent_05": "int4",
+      "agent_06": "int4",
+      "agent_07": "int4",
+      "agent_08": "fp",
+      "agent_09": "fp",
+      "agent_10": "int8"
+    }
+  }
+}

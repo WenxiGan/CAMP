@@ -1,0 +1,69 @@
+{
+  "protocol": {
+    "development": "50 GSM8K + 50 ArithChain; search eval seeds [1,2,3]; fresh validation seeds [101,102,103,104,105]",
+    "heldout": "100 GSM8K + 100 ArithChain; eval seeds [201,202,203,204,205]",
+    "memory": "measured shared warmed-static GiB, deduplicated by weight path (physical_vram tables; README displays rounded GiB)",
+    "search_seed_note": "CAMP four-tier is a single-search-seed pilot; CAMP + Birkhoff uses three search seeds."
+  },
+  "uniform_baselines_heldout": {
+    "all_fp": {
+      "assignments": ["fp", "fp", "fp", "fp", "fp", "fp", "fp", "fp", "fp", "fp"],
+      "config_hash": "adcc4d50b2c5ca3d",
+      "menu": "four_tier",
+      "memory_gib": 110.921875,
+      "heldout_mean": 0.584,
+      "heldout_std": 0.017,
+      "raw_sources": ["reference/raw/first_touch_heldout.json"]
+    },
+    "all_int8": {
+      "assignments": ["int8", "int8", "int8", "int8", "int8", "int8", "int8", "int8", "int8", "int8"],
+      "config_hash": "1f82c0071323d57c",
+      "menu": "four_tier",
+      "memory_gib": 68.408203125,
+      "heldout_mean": 0.592,
+      "heldout_std": 0.017,
+      "raw_sources": ["reference/raw/first_touch_heldout.json"]
+    },
+    "all_int4": {
+      "assignments": ["int4", "int4", "int4", "int4", "int4", "int4", "int4", "int4", "int4", "int4"],
+      "config_hash": "587b849d6cc642ce",
+      "menu": "four_tier",
+      "memory_gib": 58.146484375,
+      "heldout_mean": 0.504,
+      "heldout_std": 0.022,
+      "raw_sources": ["reference/raw/first_touch_heldout.json"]
+    }
+  },
+  "camp_58_four_tier": {
+    "assignments": ["int3", "int3", "int3", "int3", "int4", "int4", "int4", "fp", "fp", "int8"],
+    "config_hash": "82cd7e5652710f70",
+    "menu": "four_tier",
+    "search_seeds": [0],
+    "champion_search_seed": 0,
+    "memory_gib": 56.994140625,
+    "raw_sources": [
+      "reference/raw/exp164_dev_validation.json",
+      "reference/raw/exp164_heldout.json"
+    ],
+    "development_mean": 0.706,
+    "development_std": 0.027,
+    "heldout_mean": 0.634,
+    "heldout_std": 0.004
+  },
+  "camp_birkhoff_five_tier": {
+    "assignments": ["int3", "int3", "int3", "int3", "int4", "int4", "int4", "birkhoff", "birkhoff", "int8"],
+    "config_hash": "93c110e4c9672722",
+    "menu": "five_tier_birkhoff",
+    "search_seeds": [0, 1, 2],
+    "champion_search_seed": 2,
+    "memory_gib": 55.20703125,
+    "raw_sources": [
+      "reference/raw/exp169_dev_validation.json",
+      "reference/raw/exp169_heldout.json"
+    ],
+    "development_mean": 0.704,
+    "development_std": 0.027,
+    "heldout_mean": 0.606,
+    "heldout_std": 0.015
+  }
+}

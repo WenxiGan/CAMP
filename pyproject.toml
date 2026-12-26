@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "camp-reproduction"
+version = "1.0.0"
+description = "Minimal reproduction of CAMP Rank-MLP mixed-precision search"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+  "networkx==3.4.2",
+  "numpy==2.2.6",
+  "pyyaml==6.0.3",
+  "torch==2.11.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+  "transformers==5.12.1",
+  "vllm==0.23.0",
+]
+# Isolated quantization environment only (do not combine with gpu/birkhoff):
+# versions observed together in gwx_mas_i2 (torch there was 2.14.0; the base
+# extra's torch==2.11.0 also satisfies llmcompressor's >=2.10.0,<=2.14.0).
+# llmcompressor 0.14.0.1 requires transformers>=5.15.0,<=5.17.0 and
+# accelerate>=1.15.0, conflicting with the gpu extra's transformers==5.12.1
+# and birkhoff extra's accelerate==1.13.0. Install in its own venv.
+quantize = [
+  "llmcompressor==0.14.0.1",
+  "compressed-tensors==0.19.0",
+  "datasets==5.2.0",
+  "transformers==5.17.0",
+  "accelerate==1.15.0",
+]
+birkhoff = [
+  "accelerate==1.13.0",
+  "safetensors==0.7.0",
+  "triton==3.6.0",
+]
+dev = [
+  "pytest==9.1.0",
+  "ruff==0.15.20",
+]
+
+[project.entry-points."vllm.general_plugins"]
+birkhoff = "masq.models.vllm_birkhoff:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+src = ["src", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
